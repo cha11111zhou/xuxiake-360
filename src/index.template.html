@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>霞客行 · 徐霞客的山水五程</title>
+  <meta name="description" content="一个可以环视的徐霞客行旅：天台山、黄山、华山、漓江、鸡足山，五幅 360° 全景与十五处原文印记。">
+  <style>__CSS__</style>
+</head>
+<body class="cover-open env-loading">
+
+  <div id="stage" aria-label="360度全景舞台">
+    <canvas id="gl" role="img" aria-label="360°全景：天台山石梁飞瀑"></canvas>
+    <div id="fallback" hidden>
+      <img id="fallback-img" alt="">
+      <div class="fallback-note">未能启用 360° 环视（浏览器限制了本地图片，或未支持 WebGL），已切换为静态全景。仍可切换五程、阅读讲解。</div>
+    </div>
+    <div class="stage-shade" aria-hidden="true"></div>
+  </div>
+
+  <div id="hotspots" aria-label="山中的印记"></div>
+
+  <header class="topbar">
+    <div class="brand" aria-label="徐霞客行旅">
+      <span class="seal" aria-hidden="true">霞</span>
+      <span class="brand-text">
+        <span class="brand-name">徐霞客 · 行旅</span>
+        <span class="brand-sub">以足为尺，量此山河</span>
+      </span>
+    </div>
+    <div class="top-actions" role="group" aria-label="观看设置">
+      <button class="icon-btn" id="tour-btn" type="button" aria-pressed="false" title="自动巡游（空格）">自动巡游</button>
+      <button class="icon-btn" id="reset-btn" type="button" title="回正视角（R）">回正</button>
+      <button class="icon-btn" id="about-btn" type="button" title="尾声与说明">尾声</button>
+      <button class="icon-btn icon-only" id="fs-btn" type="button" aria-label="切换全屏" title="全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="panel" id="panel" aria-label="本程讲解"></aside>
+  <button class="panel-open" id="panel-open" type="button" hidden>展开行旅</button>
+
+  <nav class="chapters" id="chapters" aria-label="五程与尾声"></nav>
+
+  <div class="hint" id="hint" aria-hidden="true">
+    <span class="hint-desk">拖动环视 · 滚轮缩放 · 点击山中印记</span>
+    <span class="hint-mob">单指环视 · 双指缩放 · 点击山中印记</span>
+  </div>
+
+  <div class="fade" id="fade" aria-hidden="true"></div>
+
+  <section class="cover" id="cover" aria-label="封面">
+    <div class="cover-inner">
+      <div class="cover-title" aria-hidden="true">霞客行</div>
+      <div class="cover-copy">
+        <div class="cover-stamp" aria-hidden="true">霞客</div>
+        <p class="eyebrow">中国历史人物 · 徐霞客</p>
+        <h1>以足为尺，<br>量此山河</h1>
+        <p class="cover-lead">三十余年，布衣孤筇。从东海之滨到西岳华山，从桂林漓江到滇西鸡足山，他把一生走成了一部《徐霞客游记》。</p>
+        <div class="cover-meta">徐弘祖 · 1587—1641 · 南直隶江阴</div>
+        <div class="cover-actions">
+          <button class="btn-primary" id="enter-btn" type="button">启程 · 入山 <span aria-hidden="true">→</span></button>
+          <button class="btn-quiet" id="cover-about-btn" type="button">先看尾声</button>
+        </div>
+        <div class="cover-chapters" aria-label="五程">
+          <button type="button" data-enter="tiantai"><span>一</span>天台山 · 1613</button>
+          <button type="button" data-enter="huangshan"><span>二</span>黄山 · 1616—1618</button>
+          <button type="button" data-enter="huashan"><span>三</span>华山 · 1623</button>
+          <button type="button" data-enter="lijiang"><span>四</span>漓江 · 1637</button>
+          <button type="button" data-enter="jizushan"><span>五</span>鸡足山 · 1638—1640</button>
+        </div>
+        <div class="cover-note">五幅 360° 全景 · 十五处山中印记 · 离线单文件 · 画面为写意示意</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <span class="seal loader-seal" aria-hidden="true">霞</span>
+    <div class="loader-text">正在铺开山水</div>
+    <div class="loader-line" aria-hidden="true"></div>
+  </div>
+
+  <div class="modal" id="about" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <button class="modal-close" id="about-close" type="button" aria-label="关闭尾声">×</button>
+      <div class="about-head">
+        <div>
+          <div class="eyebrow">尾声 · 以足为尺</div>
+          <h2 id="about-title">徐霞客</h2>
+          <div class="about-sub">1587 — 1641 · 南直隶江阴</div>
+        </div>
+        <div class="about-facts" aria-label="徐霞客其人">
+          <div><b>三十余年</b><span>布衣远游</span></div>
+          <div><b>十九省区</b><span>足迹所至</span></div>
+          <div><b>六十余万字</b><span>《徐霞客游记》</span></div>
+        </div>
+      </div>
+      <p class="about-bio">徐弘祖，字振之，号霞客。他不走科举的路，喜读奇书，尤爱舆地。自万历三十五年（1607）游太湖起，三十余年间行游不止；崇祯十三年（1640）病归，次年去世。身后，友人整理其日记，成《徐霞客游记》。</p>
+
+      <div class="about-timeline" aria-label="生平年表">
+        <div class="tl-item"><b>1587</b><span>生于南直隶江阴</span></div>
+        <div class="tl-item"><b>1607</b><span>始游太湖</span></div>
+        <div class="tl-item"><b>1613</b><span>游天台山、雁荡山</span></div>
+        <div class="tl-item"><b>1616</b><span>游白岳、黄山</span></div>
+        <div class="tl-item"><b>1618</b><span>再游黄山</span></div>
+        <div class="tl-item"><b>1623</b><span>游嵩山、华山</span></div>
+        <div class="tl-item"><b>1636</b><span>启程西南万里遐征</span></div>
+        <div class="tl-item"><b>1637</b><span>入桂林，泛舟漓江</span></div>
+        <div class="tl-item"><b>1638</b><span>抵鸡足山，居悉檀寺</span></div>
+        <div class="tl-item"><b>1640</b><span>足疾，病归江阴</span></div>
+        <div class="tl-item"><b>1641</b><span>卒于家</span></div>
+      </div>
+
+      <div class="about-rule"><span>为什么值得记住</span></div>
+      <div class="about-cards">
+        <div class="about-card">
+          <h3>走得远</h3>
+          <p>三十余年，足迹遍及今十九个省区。不是奉使，也非商旅，只为一探山川的究竟。</p>
+        </div>
+        <div class="about-card">
+          <h3>看得细</h3>
+          <p>方位、里程、岩性、洞壑、水文、村落……他把山水拆成一桩桩可以核对的观察，尤其对西南岩溶地貌的记述尤为系统。</p>
+        </div>
+        <div class="about-card">
+          <h3>问得深</h3>
+          <p>在《溯江纪源》中，他依据实地见闻提出金沙江是长江正源，纠正了此前以岷江为源的说法。</p>
+        </div>
+        <div class="about-card">
+          <h3>写得美</h3>
+          <p>日记体游记，写景精确而有意境，既是地理著作，也是文学名著。</p>
+        </div>
+      </div>
+
+      <div class="about-rule"><span>使用说明</span></div>
+      <p class="about-small">拖动画面环视；滚轮或双指缩放；点击山中的圆点阅读原文。数字键 1–5 切换五程，方向键转动视角，R 键回正，空格键开启或暂停自动巡游（镜头在正景前缓缓往返，不越过身后的雾带），Esc 关闭浮层。</p>
+
+      <div class="about-rule"><span>史料与说明</span></div>
+      <p class="about-small">主要依据：〔明〕徐弘祖《徐霞客游记》——《游天台山日记》《游黄山日记后》《游太华山日记》《粤西游日记一》《滇游日记》等；〔明〕陈函辉《徐霞客墓志铭》；徐霞客《溯江纪源》。石梁飞瀑的现代测量数据参考台州市地方志相关资料。引文以通行整理本为准，年表沿用农历纪年，公历换算从略。</p>
+      <p class="about-small about-note">五幅全景均为程序化绘景与数字绘景合成的艺术化示意，不是实景照片；建筑、服饰、植被、空间与人物动作只取其意，不作为考古或历史场景复原的依据。每幅可水平环视 360°，上下俯仰约 ±44°；正景之后与脚下由独立绘制的回望面和俯视地景接续。本页为离线网页，全部图像与代码均已内嵌。</p>
+      <div class="about-foot">
+        <button class="next-btn about-back" id="about-back" type="button">回到行旅 <span>→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">这个网页需要 JavaScript 才能呈现 360° 全景。请启用后重新打开。</div>
+  </noscript>
+
+  <script>__JS__</script>
+</body>
+</html>

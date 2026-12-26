@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="7" fill="#a63a2b"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="4.5" fill="none" stroke="#f8eff0" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Kaiti SC, STKaiti, KaiTi, FangSong, STFangsong, serif" font-size="40" fill="#f8eff0">霞</text>
+</svg>

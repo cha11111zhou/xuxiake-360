@@ -1,0 +1,176 @@
+{
+  "url": "http://127.0.0.1:8765/index.html",
+  "checkedAt": "2026-12-26T10:43:13.895Z",
+  "desktop": {
+    "cover": {
+      "ready": true,
+      "coverOpen": true,
+      "coverRect": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "sceneButtons": 5,
+      "chapterButtons": 6,
+      "coverTitle": "霞客行"
+    },
+    "enter": {
+      "title": "天台山",
+      "coverOpen": false,
+      "panelRect": [
+        1042,
+        88,
+        374,
+        639
+      ],
+      "hotspots": 3,
+      "loaderHidden": true
+    },
+    "scenes": [
+      {
+        "id": "tiantai",
+        "title": "天台山",
+        "sub": "石梁飞瀑",
+        "quote": "“癸丑之三月晦，自宁海出西门。云散日朗，人意山光，俱",
+        "active": "tiantai",
+        "canvasLabel": "360°全景：天台山 · 石梁飞瀑",
+        "hotspots": 3
+      },
+      {
+        "id": "huangshan",
+        "title": "黄山",
+        "sub": "云海与奇峰",
+        "quote": "“因念黄山当生平奇览，而有奇若此，前未一探，兹游快且",
+        "active": "huangshan",
+        "canvasLabel": "360°全景：黄山 · 云海与奇峰",
+        "hotspots": 3
+      },
+      {
+        "id": "huashan",
+        "title": "华山",
+        "sub": "片削层悬",
+        "quote": "“不特三峰秀绝，而东西拥攒诸峰，俱片削层悬。”",
+        "active": "huashan",
+        "canvasLabel": "360°全景：华山 · 片削层悬",
+        "hotspots": 3
+      },
+      {
+        "id": "lijiang",
+        "title": "漓江",
+        "sub": "碧莲玉笋",
+        "quote": "“晓月漾波，奇峰环棹，觉夜来幽奇之景，又翻出一段空明",
+        "active": "lijiang",
+        "canvasLabel": "360°全景：漓江 · 碧莲玉笋",
+        "hotspots": 3
+      },
+      {
+        "id": "jizushan",
+        "title": "鸡足山",
+        "sub": "悉檀寺的灯",
+        "quote": "“悉檀为鸡山最东丛林，后倚九重崖，前临黑龙潭，而前则",
+        "active": "jizushan",
+        "canvasLabel": "360°全景：鸡足山 · 悉檀寺的灯",
+        "hotspots": 3
+      }
+    ],
+    "hotspot": {
+      "title": "悉檀寺",
+      "quote": "“悉檀为鸡山最东丛林，后倚九重崖，前临黑龙潭，而前则回龙两层",
+      "back": true,
+      "backToScene": "鸡足山"
+    },
+    "tour": {
+      "before": {
+        "pressed": "false",
+        "label": "自动巡游"
+      },
+      "during": {
+        "pressed": "true",
+        "label": "暂停巡游"
+      },
+      "after": {
+        "pressed": "false",
+        "label": "自动巡游"
+      }
+    },
+    "dragChangesView": true,
+    "wheelChangesView": true,
+    "keyboard": {
+      "digit3SwitchesToHuashan": true,
+      "titleAfter": "华山"
+    },
+    "aboutOpen": {
+      "hidden": false,
+      "card": [
+        180,
+        52,
+        1080,
+        1149
+      ],
+      "focus": "about-close",
+      "timeline": 11
+    },
+    "aboutClosed": true,
+    "problems": []
+  },
+  "mobile": {
+    "cover": {
+      "ready": true,
+      "coverOpen": true,
+      "innerW": 390,
+      "scrollW": 390,
+      "copy": [
+        18,
+        201,
+        354,
+        520
+      ],
+      "coverH": 844
+    },
+    "scene": {
+      "title": "天台山",
+      "innerW": 390,
+      "scrollW": 390,
+      "panel": [
+        8,
+        479,
+        374,
+        287
+      ],
+      "nav": [
+        6,
+        794,
+        378,
+        38
+      ],
+      "topbar": [
+        0,
+        0,
+        390,
+        70
+      ],
+      "hintHidden": true,
+      "hotspots": 3
+    },
+    "about": {
+      "hidden": false,
+      "card": [
+        10,
+        10,
+        370,
+        1896
+      ],
+      "modalScrollH": 1916,
+      "innerW": 390,
+      "scrollW": 390
+    },
+    "aboutClosed": true,
+    "problems": []
+  },
+  "problems": []
+}
