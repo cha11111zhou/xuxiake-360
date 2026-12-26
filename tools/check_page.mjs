@@ -204,6 +204,53 @@ results.mobile.scene = await evaluate(`(()=>{
     panel: r('#panel'), nav: r('#chapters'), topbar: r('.topbar'), hintHidden: getComputedStyle(document.getElementById('hint')).display === 'none',
     hotspots: document.querySelectorAll('#hotspots .hotspot').length };
 })()`);
+
+// compact card: short by default, quote/intro hidden, 展开全文 shown
+results.mobile.compact = await evaluate(`(()=>{
+  const p=document.getElementById('panel'); const r=p.getBoundingClientRect();
+  const q=p.querySelector('.scene-quote'); const m=p.querySelector('.panel-more');
+  const hidden=(s)=>getComputedStyle(p.querySelector(s)).display==='none';
+  return { height: Math.round(r.height), viewportRatio: +(r.height/innerHeight).toFixed(3),
+    quoteHidden: getComputedStyle(q).display==='none', introHidden: hidden('.scene-intro'), listHidden: hidden('.hs-list'), nextHidden: hidden('.panel-next'),
+    moreVisible: getComputedStyle(m).display!=='none', moreText: m.textContent.replace(/\\s+/g,' ').trim() };
+})()`);
+
+// tap 展开全文 -> full text visible, taller sheet, scrollable
+await evaluate(`document.querySelector('#panel .panel-more').click()`);
+await sleep(650);
+results.mobile.expanded = await evaluate(`(()=>{
+  const p=document.getElementById('panel'); const r=p.getBoundingClientRect();
+  return { height: Math.round(r.height), isOpen: p.classList.contains('is-open'),
+    quoteVisible: getComputedStyle(p.querySelector('.scene-quote')).display!=='none',
+    listVisible: getComputedStyle(p.querySelector('.hs-list')).display!=='none',
+    moreHidden: getComputedStyle(p.querySelector('.panel-more')).display==='none',
+    scrollable: p.scrollHeight > p.clientHeight + 2 };
+})()`);
+
+// the round "—" button folds the open sheet back to the compact card
+await evaluate(`document.querySelector('#panel .panel-close').click()`);
+await sleep(650);
+results.mobile.folded = await evaluate(`(()=>{
+  const p=document.getElementById('panel'); const r=p.getBoundingClientRect();
+  return { height: Math.round(r.height), isOpen: p.classList.contains('is-open'), collapsed: p.classList.contains('collapsed') };
+})()`);
+
+// marker card on mobile still shows its full text
+await evaluate(`document.querySelector('#hotspots .hotspot[data-index="0"]').click()`);
+await waitFor("document.querySelector('#panel .hotspot-title')", 3000);
+await sleep(700);
+results.mobile.hotspot = await evaluate(`(()=>{
+  const p=document.getElementById('panel'); const r=p.getBoundingClientRect();
+  return { title: p.querySelector('.hotspot-title')?.textContent, height: Math.round(r.height), isHotspot: p.classList.contains('is-hotspot'),
+    quoteVisible: getComputedStyle(p.querySelector('.scene-quote')).display!=='none', pager: !!p.querySelector('.hs-pager') };
+})()`);
+await evaluate(`document.querySelector('#panel .back-btn').click()`);
+await sleep(700);
+results.mobile.backFromHotspot = await evaluate(`(()=>{
+  const p=document.getElementById('panel'); const r=p.getBoundingClientRect();
+  return { title: p.querySelector('.scene-title')?.textContent, height: Math.round(r.height), isHotspot: p.classList.contains('is-hotspot') };
+})()`);
+
 await evaluate(`document.getElementById('about-btn').click()`);
 await sleep(600);
 results.mobile.about = await evaluate(`(()=>{const a=document.getElementById('about');const c=a.querySelector('.modal-card').getBoundingClientRect();return { hidden: a.hidden, card:[Math.round(c.x),Math.round(c.y),Math.round(c.width),Math.round(c.height)], modalScrollH: a.scrollHeight, innerW: innerWidth, scrollW: document.documentElement.scrollWidth };})()`);
@@ -230,6 +277,11 @@ line('key 3 -> 华山', d.keyboard.digit3SwitchesToHuashan);
 line('epilogue opens and closes on Esc', !d.aboutOpen.hidden && d.aboutClosed === true, `timeline ${d.aboutOpen.timeline}`);
 line('mobile: cover fits, no h-scroll', m.cover.coverOpen && m.cover.innerW === m.cover.scrollW, `${m.cover.innerW}px`);
 line('mobile: panel below scene, nav at bottom', !!m.scene.panel && m.scene.innerW === m.scene.scrollW, `panel ${m.scene.panel?.join(',')}`);
+line('mobile: compact card ~2/3 of the old sheet', m.compact.height >= 150 && m.compact.height <= 192 && m.compact.quoteHidden && m.compact.introHidden && m.compact.listHidden && m.compact.moreVisible, `${m.compact.height}px = ${Math.round(m.compact.viewportRatio * 100)}% of screen, "${m.compact.moreText}"`);
+line('mobile: 展开全文 reveals quote + markers', m.expanded.isOpen && m.expanded.quoteVisible && m.expanded.listVisible && m.expanded.moreHidden && m.expanded.height > m.compact.height + 120, `${m.expanded.height}px${m.expanded.scrollable ? ', scrolls' : ''}`);
+line('mobile: — folds back to the compact card', m.folded.height === m.compact.height && !m.folded.isOpen && !m.folded.collapsed);
+line('mobile: marker card keeps its full text', m.hotspot.isHotspot && m.hotspot.quoteVisible && m.hotspot.pager, `${m.hotspot.title}, ${m.hotspot.height}px`);
+line('mobile: back from marker returns to compact', m.backFromHotspot.title === '天台山' && m.backFromHotspot.height === m.compact.height);
 line('mobile: epilogue scrolls', !m.about.hidden && m.about.modalScrollH > 900, `scrollH ${m.about.modalScrollH}`);
 line('no console errors', m.problems.length === 0 && d.problems.length === 0, results.problems.slice(0, 3).join(' | '));
 console.log('wrote', OUT);

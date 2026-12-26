@@ -369,7 +369,7 @@ body.auto-tour .hotspot-pulse {
   color: var(--ink);
   scrollbar-width: thin;
   scrollbar-color: rgba(31, 42, 38, 0.26) transparent;
-  transition: transform 0.48s cubic-bezier(0.2, 0.72, 0.2, 1), opacity 0.35s ease;
+  transition: transform 0.48s cubic-bezier(0.2, 0.72, 0.2, 1), opacity 0.35s ease, max-height 0.34s cubic-bezier(0.2, 0.72, 0.2, 1);
 }
 
 .panel::-webkit-scrollbar { width: 6px; }
@@ -435,6 +435,36 @@ body.auto-tour .hotspot-pulse {
 }
 
 .panel-close:hover { background: var(--ink); color: var(--paper); }
+
+/* phone-only "read more" switch; hidden on desktop where the whole text fits */
+.panel-more {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 1px 2px;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid rgba(31, 42, 38, 0.14);
+  background: none;
+  color: var(--cinnabar);
+  font-family: var(--font-song);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.panel-more-title { font-weight: 600; }
+.panel-more-meta {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-family: var(--font-song);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}
+.panel-more-arrow { font-size: 13px; line-height: 1; transform: translateY(1px); }
+.panel-more:active { color: var(--cinnabar-deep); }
 
 .scene-title {
   margin: 8px 0 2px;
@@ -1219,13 +1249,27 @@ body.cover-open .hint { opacity: 0; }
     left: 12px;
     right: 12px;
     top: auto;
-    bottom: 82px;
+    bottom: 74px;
     width: auto;
-    max-height: min(36vh, 346px);
-    padding: 18px 18px 15px;
+    max-height: min(27vh, 206px);
+    padding: 14px 17px 12px;
     border-radius: 3px;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   }
+
+  /* compact card: title block only until the reader taps 展开全文 (is-open);
+     marker cards keep their own height (is-hotspot) */
+  .panel.is-open { max-height: min(56vh, 500px); }
+  .panel.is-hotspot { max-height: min(36vh, 346px); }
+  .panel:not(.is-open):not(.is-hotspot) .scene-quote,
+  .panel:not(.is-open):not(.is-hotspot) .source,
+  .panel:not(.is-open):not(.is-hotspot) .scene-intro,
+  .panel:not(.is-open):not(.is-hotspot) .panel-rule,
+  .panel:not(.is-open):not(.is-hotspot) .hs-list,
+  .panel:not(.is-open):not(.is-hotspot) .panel-next { display: none; }
+  .panel-more { display: flex; }
+  .panel.is-open .panel-more,
+  .panel.is-hotspot .panel-more { display: none; }
 
   .panel.collapsed { transform: translateY(calc(100% + 110px)); }
 
@@ -1242,9 +1286,10 @@ body.cover-open .hint { opacity: 0; }
     letter-spacing: 0.1em;
   }
 
-  .scene-title { font-size: 40px; margin-top: 8px; }
+  .scene-title { font-size: 36px; margin-top: 4px; }
   .hotspot-title { font-size: 32px; }
-  .scene-sub { font-size: 17px; }
+  .scene-sub { font-size: 16px; }
+  .scene-place { margin-top: 5px; }
   .scene-quote { margin-top: 15px; font-size: 17.5px; line-height: 1.75; }
   .source { margin-bottom: 12px; font-size: 10.5px; }
   .scene-intro { font-size: 13px; line-height: 1.85; }
@@ -1317,9 +1362,15 @@ body.cover-open .hint { opacity: 0; }
   .cover-inner { padding: 26px 18px 28px; }
   .cover-title { font-size: 58px; }
   .btn-primary { font-size: 15px; }
-  .panel { left: 8px; right: 8px; bottom: 78px; max-height: min(34vh, 330px); }
+  .panel { left: 8px; right: 8px; bottom: 72px; max-height: min(27vh, 206px); }
   .chapters { max-width: calc(100vw - 12px); }
   .chapter { padding: 7px 8px; }
+}
+
+@media (max-width: 380px) {
+  .chapters { gap: 0; padding: 4px; max-width: calc(100vw - 8px); }
+  .chapter { padding: 7px 7px; font-size: 11px; gap: 3px; }
+  .chapter .c-vol { font-size: 11px; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1475,7 +1526,7 @@ body.cover-open .hint { opacity: 0; }
       </div>
 
       <div class="about-rule"><span>使用说明</span></div>
-      <p class="about-small">拖动画面环视；滚轮或双指缩放；点击山中的圆点阅读原文。数字键 1–5 切换五程，方向键转动视角，R 键回正，空格键开启或暂停自动巡游（镜头在正景前缓缓往返，不越过身后的雾带），Esc 关闭浮层。</p>
+      <p class="about-small">拖动画面环视；滚轮或双指缩放；点击山中的圆点阅读原文。数字键 1–5 切换五程，方向键转动视角，R 键回正，空格键开启或暂停自动巡游（镜头在正景前缓缓往返，不越过身后的雾带），Esc 关闭浮层。手机上讲解面板默认收成一张标题卡，点卡片底部「展开全文」阅读引文与讲解，点右上角「—」收回；点画面圆点打开的原文卡片直接完整显示。</p>
 
       <div class="about-rule"><span>史料与说明</span></div>
       <p class="about-small">主要依据：〔明〕徐弘祖《徐霞客游记》——《游天台山日记》《游黄山日记后》《游太华山日记》《粤西游日记一》《滇游日记》等；〔明〕陈函辉《徐霞客墓志铭》；徐霞客《溯江纪源》。石梁飞瀑的现代测量数据参考台州市地方志相关资料。引文以通行整理本为准，年表沿用农历纪年，公历换算从略。</p>
@@ -1743,6 +1794,7 @@ body.cover-open .hint { opacity: 0; }
     images: new Map(),
     loadingToken: 0,
     panelCollapsed: false,
+    panelOpen: false,
     modalOpen: false,
     coverOpen: true,
     aboutReturnFocus: null,
@@ -2147,7 +2199,8 @@ body.cover-open .hint { opacity: 0; }
   function renderPanel(hotspotMode) {
     const s = PANO[state.sceneId];
     if (!s) return;
-    if (hotspotMode && state.hotspot >= 0) {
+    const hotspotCard = !!(hotspotMode && state.hotspot >= 0);
+    if (hotspotCard) {
       const h = s.hotspots[state.hotspot];
       const total = s.hotspots.length;
       el.panel.innerHTML =
@@ -2175,6 +2228,11 @@ body.cover-open .hint { opacity: 0; }
         '<h2 class="scene-title">' + esc(s.name) + '</h2>' +
         '<div class="scene-sub">' + esc(s.sub) + '</div>' +
         '<div class="scene-place">' + esc(s.place) + '</div>' +
+        '<button class="panel-more" type="button" data-action="more" aria-expanded="false">' +
+          '<span class="panel-more-title">展开全文</span>' +
+          '<span class="panel-more-meta">引文 · 讲解 · ' + s.hotspots.length + ' 处印记</span>' +
+          '<span class="panel-more-arrow" aria-hidden="true">↓</span>' +
+        '</button>' +
         '<blockquote class="scene-quote">“' + esc(s.quote) + '”</blockquote>' +
         '<div class="source">—— ' + esc(s.source) + '</div>' +
         '<p class="scene-intro">' + esc(s.intro) + '</p>' +
@@ -2182,6 +2240,8 @@ body.cover-open .hint { opacity: 0; }
         '<div class="hs-list">' + list + '</div>' +
         '<div class="panel-next"><button class="next-btn" type="button" data-action="next">' + nextLabel() + '</button></div>';
     }
+    el.panel.classList.toggle('is-hotspot', hotspotCard);
+    setPanelOpen(false);
   }
 
   function updateMarkersForScene() {
@@ -2204,11 +2264,22 @@ body.cover-open .hint { opacity: 0; }
 
   function setPanelCollapsed(collapsed) {
     state.panelCollapsed = collapsed;
+    if (collapsed) setPanelOpen(false);
     el.panel.classList.toggle('collapsed', collapsed);
     el.panelOpen.hidden = !collapsed;
     if (collapsed) {
       if (el.panel.contains(document.activeElement)) document.activeElement.blur();
     }
+  }
+
+  /* compact mode on phones: the scene panel starts as a short title card and
+     the quote / intro / markers only show after "展开全文" (class is-open) */
+  function setPanelOpen(open) {
+    state.panelOpen = !!open;
+    el.panel.classList.toggle('is-open', state.panelOpen);
+    const more = el.panel.querySelector('.panel-more');
+    if (more) more.setAttribute('aria-expanded', state.panelOpen ? 'true' : 'false');
+    if (state.panelOpen) el.panel.scrollTop = 0;
   }
 
   /* ------------------------------------------------------------------ */
@@ -2519,7 +2590,11 @@ body.cover-open .hint { opacity: 0; }
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     const action = btn.getAttribute('data-action');
-    if (action === 'collapse') setPanelCollapsed(true);
+    if (action === 'collapse') {
+      if (state.panelOpen) setPanelOpen(false);
+      else setPanelCollapsed(true);
+    }
+    else if (action === 'more') setPanelOpen(true);
     else if (action === 'back') closeHotspot();
     else if (action === 'hotspot') openHotspot(Number(btn.getAttribute('data-index')));
     else if (action === 'hotspot-prev') openHotspot(Math.max(0, state.hotspot - 1));

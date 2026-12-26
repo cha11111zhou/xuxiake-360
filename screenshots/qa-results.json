@@ -1,6 +1,6 @@
 {
   "url": "http://127.0.0.1:8765/index.html",
-  "checkedAt": "2026-12-26T10:43:13.895Z",
+  "checkedAt": "2026-12-26T11:22:03.848Z",
   "desktop": {
     "cover": {
       "ready": true,
@@ -138,9 +138,9 @@
       "scrollW": 390,
       "panel": [
         8,
-        479,
+        603,
         374,
-        287
+        169
       ],
       "nav": [
         6,
@@ -157,15 +157,50 @@
       "hintHidden": true,
       "hotspots": 3
     },
+    "compact": {
+      "height": 169,
+      "viewportRatio": 0.2,
+      "quoteHidden": true,
+      "introHidden": true,
+      "listHidden": true,
+      "nextHidden": true,
+      "moreVisible": true,
+      "moreText": "展开全文引文 · 讲解 · 3 处印记↓"
+    },
+    "expanded": {
+      "height": 473,
+      "isOpen": true,
+      "quoteVisible": true,
+      "listVisible": true,
+      "moreHidden": true,
+      "scrollable": true
+    },
+    "folded": {
+      "height": 169,
+      "isOpen": false,
+      "collapsed": false
+    },
+    "hotspot": {
+      "title": "石梁飞瀑",
+      "height": 304,
+      "isHotspot": true,
+      "quoteVisible": true,
+      "pager": true
+    },
+    "backFromHotspot": {
+      "title": "天台山",
+      "height": 169,
+      "isHotspot": false
+    },
     "about": {
       "hidden": false,
       "card": [
         10,
         10,
         370,
-        1896
+        1940
       ],
-      "modalScrollH": 1916,
+      "modalScrollH": 1960,
       "innerW": 390,
       "scrollW": 390
     },

@@ -251,6 +251,7 @@
     images: new Map(),
     loadingToken: 0,
     panelCollapsed: false,
+    panelOpen: false,
     modalOpen: false,
     coverOpen: true,
     aboutReturnFocus: null,
@@ -655,7 +656,8 @@
   function renderPanel(hotspotMode) {
     const s = PANO[state.sceneId];
     if (!s) return;
-    if (hotspotMode && state.hotspot >= 0) {
+    const hotspotCard = !!(hotspotMode && state.hotspot >= 0);
+    if (hotspotCard) {
       const h = s.hotspots[state.hotspot];
       const total = s.hotspots.length;
       el.panel.innerHTML =
@@ -683,6 +685,11 @@
         '<h2 class="scene-title">' + esc(s.name) + '</h2>' +
         '<div class="scene-sub">' + esc(s.sub) + '</div>' +
         '<div class="scene-place">' + esc(s.place) + '</div>' +
+        '<button class="panel-more" type="button" data-action="more" aria-expanded="false">' +
+          '<span class="panel-more-title">展开全文</span>' +
+          '<span class="panel-more-meta">引文 · 讲解 · ' + s.hotspots.length + ' 处印记</span>' +
+          '<span class="panel-more-arrow" aria-hidden="true">↓</span>' +
+        '</button>' +
         '<blockquote class="scene-quote">“' + esc(s.quote) + '”</blockquote>' +
         '<div class="source">—— ' + esc(s.source) + '</div>' +
         '<p class="scene-intro">' + esc(s.intro) + '</p>' +
@@ -690,6 +697,8 @@
         '<div class="hs-list">' + list + '</div>' +
         '<div class="panel-next"><button class="next-btn" type="button" data-action="next">' + nextLabel() + '</button></div>';
     }
+    el.panel.classList.toggle('is-hotspot', hotspotCard);
+    setPanelOpen(false);
   }
 
   function updateMarkersForScene() {
@@ -712,11 +721,22 @@
 
   function setPanelCollapsed(collapsed) {
     state.panelCollapsed = collapsed;
+    if (collapsed) setPanelOpen(false);
     el.panel.classList.toggle('collapsed', collapsed);
     el.panelOpen.hidden = !collapsed;
     if (collapsed) {
       if (el.panel.contains(document.activeElement)) document.activeElement.blur();
     }
+  }
+
+  /* compact mode on phones: the scene panel starts as a short title card and
+     the quote / intro / markers only show after "展开全文" (class is-open) */
+  function setPanelOpen(open) {
+    state.panelOpen = !!open;
+    el.panel.classList.toggle('is-open', state.panelOpen);
+    const more = el.panel.querySelector('.panel-more');
+    if (more) more.setAttribute('aria-expanded', state.panelOpen ? 'true' : 'false');
+    if (state.panelOpen) el.panel.scrollTop = 0;
   }
 
   /* ------------------------------------------------------------------ */
@@ -1027,7 +1047,11 @@
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     const action = btn.getAttribute('data-action');
-    if (action === 'collapse') setPanelCollapsed(true);
+    if (action === 'collapse') {
+      if (state.panelOpen) setPanelOpen(false);
+      else setPanelCollapsed(true);
+    }
+    else if (action === 'more') setPanelOpen(true);
     else if (action === 'back') closeHotspot();
     else if (action === 'hotspot') openHotspot(Number(btn.getAttribute('data-index')));
     else if (action === 'hotspot-prev') openHotspot(Math.max(0, state.hotspot - 1));
